@@ -123,7 +123,10 @@ if ( ! class_exists( 'MD_Icons_Settings' ) ) {
 				) );
 			}
 
-			$new = isset( $_REQUEST['settings'] ) ? $_REQUEST['settings'] : array();
+			$raw = isset( $_REQUEST['settings'] ) && is_array( $_REQUEST['settings'] ) ? wp_unslash( $_REQUEST['settings'] ) : array();
+			$allowed_styles = array_keys( md_icons()->integration->get_icons_config() );
+			$styles = isset( $raw['icon_styles'] ) && is_array( $raw['icon_styles'] ) ? array_values( array_intersect( array_map( 'sanitize_key', $raw['icon_styles'] ), $allowed_styles ) ) : array();
+			$new = array( 'icon_styles' => $styles );
 
 			update_option( $this->key, $new );
 

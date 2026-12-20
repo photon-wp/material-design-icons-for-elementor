@@ -69,6 +69,7 @@ class Elementor {
 			$attributes['data-md-icon'] = str_replace( 'md-', '', $icon_value );
 		}
 
+		$tag = tag_escape( $tag );
 		return '<' . $tag . ' ' . \Elementor\Utils::render_html_attributes( $attributes ) . '></' . $tag . '>';
 	}
 
@@ -85,6 +86,7 @@ class Elementor {
 			$attributes['data-md-icon'] = str_replace( 'md-', '', $icon_value );
 		}
 
+		$tag = tag_escape( $tag );
 		return '<' . $tag . ' ' . \Elementor\Utils::render_html_attributes( $attributes ) . '></' . $tag . '>';
 	}
 }
