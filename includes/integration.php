@@ -127,9 +127,11 @@ if ( ! class_exists( 'MD_Icons_Integration' ) ) {
 
 			$json_path = str_replace( md_icons()->plugin_url(), md_icons()->plugin_path(), $json_url );
 
-			ob_start();
-			include $json_path;
-			$json = ob_get_clean();
+			if ( ! file_exists( $json_path ) ) {
+				return null;
+			}
+
+			$json = file_get_contents( $json_path );
 
 			return json_decode( $json, true );
 		}
